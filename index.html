@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SIP + Lump Sum Calculator</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f2f4f8;
+}
+
+.container{
+    width:420px;
+    margin:60px auto;
+    background:white;
+    padding:25px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#28a745;
+    border:none;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.result{
+    margin-top:20px;
+    font-size:18px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Investment Calculator</h2>
+
+<label>Lump Sum Investment (₹)</label>
+<input type="number" id="lumpSum">
+
+<label>Monthly SIP Amount (₹)</label>
+<input type="number" id="sip">
+
+<label>Expected Annual Return (%)</label>
+<input type="number" id="rate">
+
+<label>Investment Period (Years)</label>
+<input type="number" id="years">
+
+<button onclick="calculate()">Calculate</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+// Convert number to Indian words
+function numberToIndianWords(num){
+
+num = Math.floor(num);
+
+let crore = Math.floor(num / 10000000);
+num %= 10000000;
+
+let lakh = Math.floor(num / 100000);
+num %= 100000;
+
+let thousand = Math.floor(num / 1000);
+num %= 1000;
+
+let hundred = Math.floor(num / 100);
+
+let rest = num % 100;
+
+let result = "";
+
+if(crore) result += crore + " Crore ";
+if(lakh) result += lakh + " Lakh ";
+if(thousand) result += thousand + " Thousand ";
+if(hundred) result += hundred + " Hundred ";
+if(rest) result += rest;
+
+return result.trim();
+}
+
+function calculate(){
+
+let lump = parseFloat(document.getElementById("lumpSum").value) || 0;
+let sip = parseFloat(document.getElementById("sip").value) || 0;
+let rate = parseFloat(document.getElementById("rate").value)/100;
+let years = parseFloat(document.getElementById("years").value);
+
+let months = years*12;
+let monthlyRate = rate/12;
+
+// Lump Sum Future Value
+let lumpValue = lump * Math.pow((1+rate), years);
+
+// SIP Future Value
+let sipValue = sip * ((Math.pow(1+monthlyRate,months)-1)/monthlyRate) * (1+monthlyRate);
+
+// Total
+let totalValue = lumpValue + sipValue;
+let totalInvested = lump + (sip*months);
+let profit = totalValue - totalInvested;
+
+// Convert to words
+let words = numberToIndianWords(totalValue);
+
+document.getElementById("result").innerHTML = `
+Total Invested: ₹${totalInvested.toFixed(2)} <br>
+Future Value: ₹${totalValue.toFixed(2)} <br>
+Total Profit: ₹${profit.toFixed(2)} <br><br>
+<b>Future Value in Words:</b><br>${words}
+`;
+
+}
+
+</script>
+
+</body>
+</html>
