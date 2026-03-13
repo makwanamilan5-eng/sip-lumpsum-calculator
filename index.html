@@ -1,48 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
-<title>SIP + Lump Sum Calculator</title>
+
+<title>SIP Lumpsum Calculator – Calculate SIP & Lump Sum Investment Returns</title>
+
+<meta name="description" content="Free SIP Lumpsum Calculator to calculate mutual fund SIP and lump sum investment returns instantly. Estimate future value, profit and total invested amount online.">
+
+<meta name="keywords" content="SIP calculator, lumpsum calculator, SIP lumpsum calculator, mutual fund calculator, investment calculator India">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Schema for Google -->
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"WebApplication",
+"name":"SIP Lumpsum Calculator",
+"applicationCategory":"FinanceApplication",
+"operatingSystem":"Any"
+}
+</script>
 
 <style>
+
 body{
-    font-family: Arial;
-    background:#f2f4f8;
+font-family:Arial;
+background:#f2f4f8;
+margin:0;
 }
 
 .container{
-    width:420px;
-    margin:60px auto;
-    background:white;
-    padding:25px;
-    border-radius:8px;
-    box-shadow:0 0 10px rgba(0,0,0,0.1);
+width:420px;
+max-width:90%;
+margin:40px auto;
+background:white;
+padding:25px;
+border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
 }
 
-h2{
-    text-align:center;
+h1{
+text-align:center;
 }
 
 input{
-    width:100%;
-    padding:10px;
-    margin:8px 0;
+width:100%;
+padding:10px;
+margin:8px 0;
 }
 
 button{
-    width:100%;
-    padding:10px;
-    background:#28a745;
-    border:none;
-    color:white;
-    font-size:16px;
-    cursor:pointer;
+width:100%;
+padding:12px;
+background:#28a745;
+border:none;
+color:white;
+font-size:16px;
+cursor:pointer;
 }
 
 .result{
-    margin-top:20px;
-    font-size:18px;
+margin-top:20px;
+font-size:18px;
 }
+
+.content{
+max-width:800px;
+margin:40px auto;
+background:white;
+padding:30px;
+line-height:1.7;
+}
+
 </style>
 
 </head>
@@ -51,7 +82,7 @@ button{
 
 <div class="container">
 
-<h2>Investment Calculator</h2>
+<h1>SIP Lumpsum Calculator</h1>
 
 <label>Lump Sum Investment (₹)</label>
 <input type="number" id="lumpSum">
@@ -65,15 +96,51 @@ button{
 <label>Investment Period (Years)</label>
 <input type="number" id="years">
 
-<button onclick="calculate()">Calculate</button>
+<button onclick="calculate()">Calculate Returns</button>
 
 <div class="result" id="result"></div>
 
 </div>
 
+<div class="content">
+
+<h2>What is SIP?</h2>
+<p>
+SIP (Systematic Investment Plan) is a popular way to invest in mutual funds. 
+Instead of investing a large amount at once, investors invest a fixed amount every month. 
+This helps in building wealth over time and reduces the risk of market timing.
+</p>
+
+<h2>What is Lump Sum Investment?</h2>
+<p>
+A lump sum investment means investing a large amount of money at one time in a mutual fund or other investment instrument. 
+If markets perform well over time, lump sum investments can generate strong returns.
+</p>
+
+<h2>SIP vs Lump Sum</h2>
+<p>
+Both SIP and lump sum investments have their advantages. SIP investments reduce the risk of market volatility and encourage disciplined investing. 
+Lump sum investments can provide higher returns when markets grow consistently.
+</p>
+
+<h2>How SIP Lumpsum Calculator Works</h2>
+<p>
+This SIP Lumpsum Calculator helps investors estimate the future value of their investments. 
+It calculates returns based on expected annual growth rate, investment duration, and monthly SIP contributions.
+</p>
+
+<h2>Benefits of Using SIP Calculator</h2>
+<ul>
+<li>Estimate future investment value</li>
+<li>Understand potential profits</li>
+<li>Plan long-term wealth creation</li>
+<li>Compare SIP and lump sum investments</li>
+</ul>
+
+</div>
+
 <script>
 
-// Convert number to Indian words
 function numberToIndianWords(num){
 
 num = Math.floor(num);
@@ -112,18 +179,14 @@ let years = parseFloat(document.getElementById("years").value);
 let months = years*12;
 let monthlyRate = rate/12;
 
-// Lump Sum Future Value
 let lumpValue = lump * Math.pow((1+rate), years);
 
-// SIP Future Value
 let sipValue = sip * ((Math.pow(1+monthlyRate,months)-1)/monthlyRate) * (1+monthlyRate);
 
-// Total
 let totalValue = lumpValue + sipValue;
 let totalInvested = lump + (sip*months);
 let profit = totalValue - totalInvested;
 
-// Convert to words
 let words = numberToIndianWords(totalValue);
 
 document.getElementById("result").innerHTML = `
@@ -139,4 +202,3 @@ Total Profit: ₹${profit.toFixed(2)} <br><br>
 
 </body>
 </html>
-<!-- update -->
